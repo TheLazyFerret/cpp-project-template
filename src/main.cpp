@@ -1,11 +1,11 @@
 /// Main program file.
 
-#include <print>
+#include <iostream>
 
-#include "module/module.hpp"
+#include "unit/unit.hpp"
 
 int main(/* int argc, char** argv */) {
-  std::println("A");
-  module::func();
+  std::cout << "A" << std::endl;
+  unit::func();
   return 0;
 }

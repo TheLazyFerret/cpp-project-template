@@ -1,46 +1,52 @@
-### 3.30 for correctly supporting boost libraries.
+### Main CMakeLists.txt of the project.
 cmake_minimum_required(VERSION 3.30)
 
-### Project declaration.
-project(template_name
-  VERSION 0.0    # Version of the program.
-  LANGUAGES CXX  # Programming language of the project.
+# Project declaration.
+project(project_name
+  VERSION 0.0
+  LANGUAGES CXX
 )
 
-### Create the compile_commands.json (mostly for clangd).
+# Create the compile_commands.json (mostly for clangd).
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-### Add the "Modules" subdirectories.
-add_subdirectory(src/module)
+# Set the c++ version of the project.
+set(CPP_VERSION cxx_std_20)
 
-### Create the executable of the program.
-add_executable(${PROJECT_NAME}
-  src/main.cpp
-)
+# Create an option for enabling testing.
+option(TESTING "Enable test compilation" OFF)
 
-### Link with all the modules.
-target_link_libraries(${PROJECT_NAME} module)
+# Add the units directories.
+add_subdirectory(src/unit)
 
-### Compilation options.
+# Main executable of the program.
+add_executable(${PROJECT_NAME} src/main.cpp)
+
+# Link with all the necessary units.
+target_link_libraries(${PROJECT_NAME} PRIVATE unit)
+
+# Compilation options.
 target_compile_options(${PROJECT_NAME} PRIVATE
-  -Wall   # More errors.
-  -Wextra # Even more errors.
+  -Wall
+  -Wextra 
+  -pedantic 
 )
 
-### Use the c++23 standard.
-target_compile_features(${PROJECT_NAME} PRIVATE cxx_std_23)
+# Use the c++20 standard.
+target_compile_features(${PROJECT_NAME} PRIVATE ${CPP_VERSION})
 
-### Macro definitions for the program.
+# Macro definitions for the program.
 target_compile_definitions(${PROJECT_NAME} PRIVATE
   PROJECT_VERSION="${PROJECT_VERSION}" # Version of the program.
 )
 
-### Testing.
-if (CMAKE_BUILD_TYPE STREQUAL "Debug")
-  ### Generate the necessary metadata for using ctest.
+# Testing.
+if (TESTING)
+  # Generate the necessary metadata for using ctest.
   enable_testing()
-  ### Ensure the Boost library for testing exist.
+  # Ensure the Boost library for testing exist.
   find_package(Boost COMPONENTS unit_test_framework REQUIRED)
-  ### Add the testing subdirectories.
-  add_subdirectory(test/module_test)
+  # Add the testing subdirectories.
+  add_subdirectory(test/unit)
 endif()
+
