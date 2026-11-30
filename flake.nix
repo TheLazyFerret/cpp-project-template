@@ -1,5 +1,5 @@
 {
-  description = "C++ development flake using llvm-clang suit.";
+  description = "C++ development flake.";
   inputs = {
     nixpkgs-unstable.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
   };
@@ -10,16 +10,16 @@
     pkgs = nixpkgs-unstable.legacyPackages.${system};
   in
   {
-    devShells.${system}.default = pkgs.mkShell.override { stdenv = pkgs.clangStdenv; } 
+    devShells.${system}.default = pkgs.mkShell
     {
       name = "cpp";
       packages = with pkgs; [
         # Cplusplus tools.
-        cmake
+        cmake 
         ninja
         clang-tools
         valgrind
-        lldb
+        gdb
 
         # Cplus plus Libraries.
         boost
@@ -29,7 +29,6 @@
         nil
       ];
       shellHook = ''
-        clang++ --version
       '';
     };
   };
