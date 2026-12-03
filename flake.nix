@@ -10,8 +10,10 @@
     pkgs = nixpkgs-unstable.legacyPackages.${system};
   in
   {
-    devShells.${system}.default = pkgs.mkShell
-    {
+    devShells.${system}.default = pkgs.mkShell.override {
+      stdenv = pkgs.clangStdenv;
+      #stdenv = pkgs.stdenv;
+    } {
       name = "cpp";
       packages = with pkgs; [
         # Cplusplus tools.
